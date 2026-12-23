@@ -125,7 +125,10 @@ h1.long { font-size:clamp(34px,9.5vw,112px); line-height:.85; }
    broken or missing one leaves a quiet tile instead of alt text. */
 .grid img, .grid .ph { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover;
                        background:#efe9d3; color:transparent; font-size:0; }
-.grid.covers img, .grid.covers .ph { aspect-ratio:2/3; }
+/* Covers are sheets, and a sheet may be 4x6 or 6x4. The tile keeps its
+   shape so the grid stays a grid; the sheet is shown whole inside it
+   rather than cropped to a shape it was never drawn in. */
+.grid.covers img, .grid.covers .ph { aspect-ratio:2/3; object-fit:contain; }
 .grid figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
                    gap:6px 8px; padding:10px; margin-top:auto; }
 .grid .label { color:var(--stone); white-space:nowrap; }
